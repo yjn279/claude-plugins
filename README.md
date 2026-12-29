@@ -8,7 +8,7 @@ Claude Code で次を実行する。
 
 ```shell
 /plugin marketplace add yjn279/trinity
-/plugin install trinity@yjn279
+/plugin install trinity@trinity
 ```
 
 `git` が PATH にあること。依存する [git-flow スキル](https://github.com/yjn279/.claude/tree/main/skills/git-flow)と [product-management スキル](https://github.com/yjn279/.claude/tree/main/skills/product-management)は、未導入でも起動時に自動でセットアップされる（`~/.claude` への変更を含む）。
