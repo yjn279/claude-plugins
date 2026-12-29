@@ -44,6 +44,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | `imagegen` | 画像を生成・編集する |
 | `manage` | メインエージェントを管理役に徹させ、実務をサブエージェントへ任せる |
 | `markdown` | Markdown とそれに準じた記法で書く |
+| `offload` | 直近の会話記録から、人・上位モデル・モデルが担う作業を、エージェント・安いモデル・スクリプトへ移す提案を作る |
 | `product-management` | 価値提供の指標と、作らずに済ませる判断を示す |
 | `shopping` | 買うものを調べ、商品カードを並べた 1 枚のページにして公開する |
 | `slide-editing` | 既存のスライド資料を、原本に触れずに複製で編集する |
