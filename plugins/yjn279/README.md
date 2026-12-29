@@ -25,7 +25,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | Skill のスクリプト | `python3` |
 | `git-flow` | ログイン済みの `gh` |
 | `imagegen` | ログイン済みの Codex CLI |
-| `ai-usage-report` | 手元の利用ログ、Claude のアプリが提供する利用枠の取得ツール、Grok CLI |
+| `ai-usage-report` | 手元の利用ログ、Claude のアプリが提供する利用枠の取得ツール |
 | `shopping` | Ego Lite（商品ページを開く）、macOS の `sips`（画像の縮小）、Artifact ツール（公開） |
 | `spec-tree` | Ego Lite（書き出した HTML を確かめる） |
 | `markdown`・`eli-15` | [Humanizer Skill](https://github.com/blader/humanizer)（文章を自然な表現に整える） |
@@ -36,7 +36,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 
 | Skill | 役割 |
 | :-- | :-- |
-| `ai-usage-report` | Claude・Codex・Grok の使用量を 1 枚の HTML レポートに集計する |
+| `ai-usage-report` | Claude・Codex の使用量を 1 枚の HTML レポートに集計する |
 | `communication` | 自分の名前で送る日本語のメッセージ全般を、書き方の決まりに沿って下書き・推敲する |
 | `eli-15` | 情報を、15 歳の高校生が読んで分かる HTML の図解にする |
 | `estimate` | 作業をポイントで見積もり、実時間の記録から現実の時間へ換算する |
