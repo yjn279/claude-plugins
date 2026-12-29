@@ -40,5 +40,5 @@
 - 変更したら `claude plugin validate` を、`trinity` はルート、`yjn279` は `plugins/yjn279` に通す。挙動は `--plugin-dir` で対象のプラグインを入れた別プロジェクトで確認し、`trinity` は `/trinity:run` を小さく回す。
 - コミット・PR タイトルは Conventional Commits 接頭辞付きの日本語命令形で書く（例: `feat: release-please でリリースを自動化する`）。release-please が接頭辞から `trinity` の版の増分（`fix:` は patch、`feat:` は minor、`feat!:` は major）を算出し、リリース PR のマージでバージョン反映・タグ・GitHub Release まで自動で行う。`plugin.json` の `version` は手で編集しない。
 - `yjn279` の `plugin.json` には `version` を書かない。最新のコミットが版になり、マージした変更がそのまま届く。
-- `plugins/yjn279/` だけの変更は `trinity` の版を上げない。`yjn279` の変更は、文書を含めて `plugins/yjn279/` の中で完結させる。
+- `trinity` は同梱した Skill を読むため、`plugins/yjn279/` だけの `feat:` と `fix:` でも `trinity` の版が上がり、導入済みの人に届く。
 - このリポジトリに限り、`.trinity/` 配下の実行時に生成されたファイルはデバッグのため削除しない。

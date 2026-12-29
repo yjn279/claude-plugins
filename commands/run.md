@@ -17,7 +17,7 @@ argument-hint: "<issue number(s), a short requirement, or a PR number or branch>
 
 ## 設計
 
-本書の `git-flow`・`product-management` は、このプラグインに同梱した次のファイルを指す。適用するときは Read で読んで従う（Skill ツールは使わない）。
+本書の `git-flow`・`product-management` は、このプラグインのルート `${CLAUDE_PLUGIN_ROOT}`（この run.md がある `commands/` の親フォルダ）に同梱した次のファイルを指す。適用するときは Read で読んで従う（Skill ツールは使わない）。
 
 - `${CLAUDE_PLUGIN_ROOT}/plugins/yjn279/skills/git-flow/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/plugins/yjn279/skills/product-management/SKILL.md`
