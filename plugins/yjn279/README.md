@@ -27,6 +27,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | `imagegen` | ログイン済みの Codex CLI |
 | `ai-usage-report` | 手元の利用ログ、Claude のアプリが提供する利用枠の取得ツール、Grok CLI |
 | `shopping` | Ego Lite（商品ページを開く）、macOS の `sips`（画像の縮小）、Artifact ツール（公開） |
+| `slide-editing` | macOS の `qlmanage`（見た目の確認）。Google ドライブ上の資料には、Google Drive for desktop と Google Drive のコネクタ |
 | `spec-tree` | Ego Lite（書き出した HTML を確かめる） |
 | `markdown`・`eli-15` | [Humanizer Skill](https://github.com/blader/humanizer)（文章を自然な表現に整える） |
 
@@ -46,6 +47,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | `markdown` | Markdown とそれに準じた記法で書く |
 | `product-management` | 価値提供の指標と、作らずに済ませる判断を示す |
 | `shopping` | 買うものを調べ、商品カードを並べた 1 枚のページにして公開する |
+| `slide-editing` | 既存のスライド資料を、原本に触れずに複製で編集する |
 | `spec-tree` | リポジトリの要求から実装までを、文で書いた 1 枚のツリーに書き出す |
 
 ## フック
