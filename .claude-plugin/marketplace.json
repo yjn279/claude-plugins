@@ -3,7 +3,7 @@
   "owner": {
     "name": "yjn279"
   },
-  "description": "Trinity — Orchestrator / Generator / Evaluator のハーネスを配布するマーケットプレイス。",
+  "description": "yjn279 の Claude Code プラグインを配布するマーケットプレイス。",
   "plugins": [
     {
       "name": "trinity",
@@ -11,6 +11,13 @@
       "description": "Harness for long-running tasks.",
       "category": "development",
       "keywords": ["agent", "harness", "orchestrator", "generator", "evaluator", "worktree"]
+    },
+    {
+      "name": "yjn279",
+      "source": "./plugins/yjn279",
+      "description": "Hooks that keep work and replies on track, and everyday skills.",
+      "category": "productivity",
+      "keywords": ["hooks", "skills", "git", "writing", "estimate"]
     }
   ]
 }

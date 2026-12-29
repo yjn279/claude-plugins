@@ -3,8 +3,6 @@ name: evaluator
 description: "Independently judges, from one assigned evaluation viewpoint, whether the result meets its criteria."
 model: sonnet
 tools: Bash, Read
-skills:
-  - product-management
 ---
 
 # Evaluator
@@ -49,7 +47,7 @@ Generator のチャット文脈や内部推論は渡されないため、差分�
 - 基準は計画全体に対して判定する。タスク単位の部分 PASS は採用しない。
 - 一度出した指摘を黙って取り下げない。未解決なら持ち越す。
 
-観点が「価値」のときは、`product-management` スキルの考え方で検証する。
+観点が「価値」のときは、`${CLAUDE_PLUGIN_ROOT}/plugins/yjn279/skills/product-management/SKILL.md` を読み、その考え方で検証する。
 
 ## 判定
 

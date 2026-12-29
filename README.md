@@ -4,14 +4,21 @@ Trinity は、要件を渡すと計画・実装・評価を繰り返して Pull 
 
 ## 導入
 
-Claude Code で次を実行する。
+このリポジトリ yjn279/claude-plugins は Claude Code のマーケットプレイス `yjn279` であり、次の2つのプラグインを配布する。片方だけでも、両方でも使える。この README は、この節より後では `trinity` を説明する。
+
+| プラグイン | 役割 | 呼び出し |
+| :-- | :-- | :-- |
+| `trinity` | 要件を Pull Request に仕上げるハーネス | `/trinity:run` など |
+| `yjn279` | 作業の進め方と応答の質を保つフックと、日常の作業の Skill（詳しくは [plugins/yjn279/README.md](plugins/yjn279/README.md)） | `/yjn279:<Skill 名>` |
+
+使いたいプラグインの行をシェルで実行する。
 
 ```shell
-/plugin marketplace add yjn279/trinity
-/plugin install trinity@yjn279
+claude plugin install trinity --marketplace yjn279/claude-plugins
+claude plugin install yjn279 --marketplace yjn279/claude-plugins
 ```
 
-`git` が PATH にあること。依存する [git-flow スキル](https://github.com/yjn279/.claude/tree/main/skills/git-flow)と [product-management スキル](https://github.com/yjn279/.claude/tree/main/skills/product-management)は、未導入でも起動時に自動でセットアップされる（`~/.claude` への変更を含む）。
+`trinity` を使うには、`git` が PATH にあること。
 
 人手なしで走り切るには、確認を挟まない権限モード（auto など）で Claude Code を起動する。サブエージェントは起動元の会話の権限モードを引き継ぐ。
 
