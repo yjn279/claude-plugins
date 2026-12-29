@@ -26,6 +26,8 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | `git-flow` | ログイン済みの `gh` |
 | `imagegen` | ログイン済みの Codex CLI |
 | `ai-usage-report` | 手元の利用ログ、Claude のアプリが提供する利用枠の取得ツール |
+| `ios-app-ship` | Trinity、macOS と Xcode、ログイン済みの EAS CLI、App Store Connect の API キー |
+| `app-ops-org`・`app-growth-loop` | Trinity、macOS（定時の実行に launchd を使う）、ログイン済みの `gh` |
 | `shopping` | Ego Lite（商品ページを開く）、macOS の `sips`（画像の縮小）、Artifact ツール（公開） |
 | `slide-editing` | macOS の `qlmanage`（見た目の確認）。Google ドライブ上の資料には、Google Drive for desktop と Google Drive のコネクタ |
 | `spec-tree` | Ego Lite（書き出した HTML を確かめる） |
@@ -38,10 +40,13 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | Skill | 役割 |
 | :-- | :-- |
 | `ai-usage-report` | Claude・Codex の使用量を 1 枚の HTML レポートに集計する |
+| `app-growth-loop` | 運営する AI の組織で、キャンペーンの作成から承認・投稿・成果の判定・改善までを回す |
+| `app-ops-org` | 公開済みのアプリを運営する AI の組織を立ち上げる |
 | `communication` | 自分の名前で送る日本語のメッセージ全般を、書き方の決まりに沿って下書き・推敲する |
 | `estimate` | 作業をポイントで見積もり、実時間の記録から現実の時間へ換算する |
 | `git-flow` | ブランチ・worktree・Pull Request を運用する |
 | `imagegen` | 画像を生成・編集する |
+| `ios-app-ship` | Expo 製の iOS アプリを、構想から App Store での公開まで進める |
 | `manage` | メインエージェントを管理役に徹させ、実務をサブエージェントへ任せる |
 | `markdown` | Markdown とそれに準じた記法で書く |
 | `offload` | 直近の会話記録から、人・上位モデル・モデルが担う作業を、エージェント・安いモデル・スクリプトへ移す提案を作る |
