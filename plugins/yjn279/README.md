@@ -28,7 +28,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 | `ai-usage-report` | 手元の利用ログ、Claude のアプリが提供する利用枠の取得ツール、Grok CLI |
 | `shopping` | Ego Lite（商品ページを開く）、macOS の `sips`（画像の縮小）、Artifact ツール（公開） |
 | `spec-tree` | Ego Lite（書き出した HTML を確かめる） |
-| `markdown`・`communication`・`eli-15` | [Humanizer Skill](https://github.com/blader/humanizer)（文章を自然な表現に整える） |
+| `markdown`・`eli-15` | [Humanizer Skill](https://github.com/blader/humanizer)（文章を自然な表現に整える） |
 
 ## Skill
 
