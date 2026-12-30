@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""作業の見積もり（ポイント）と実時間を記録し、1 ポイントあたりの分数から予想の時間を出す。
+"""作業の見積もり（ポイント）と実時間を記録し、同じプロジェクトと実行者の完了記録から予想の時間を出す。
 
 記録先は 1 行 1 件の JSONL で、追記だけを行う。行の形は次の 3 種類。
   {"event": "start", "id", "task", "project", "points", "actor", "at"}
@@ -74,11 +74,15 @@ def open_task(tasks, task_id):
     return tasks[task_id]["start"]
 
 
-def cmd_start(args):
+def check_estimate(args):
     if args.points not in POINTS:
         raise EstimateError(f"ポイントは {', '.join(map(str, POINTS))} のいずれか: {args.points}")
     if args.actor not in ACTORS:
         raise EstimateError(f"実行者は {', '.join(ACTORS)} のいずれか: {args.actor}")
+
+
+def cmd_start(args):
+    check_estimate(args)
     tasks = load(args.file)
     task_id = secrets.token_hex(3)
     while task_id in tasks:
@@ -118,17 +122,15 @@ def percentile(sorted_values, p):
 
 
 def cmd_forecast(args):
-    if args.points not in POINTS:
-        raise EstimateError(f"ポイントは {', '.join(map(str, POINTS))} のいずれか: {args.points}")
-    if not args.file.exists():
-        raise EstimateError(f"実績がない（記録ファイルがない）: {args.file}")
+    check_estimate(args)
     rates = sorted(
         minutes(t["start"], t["end"]) / t["start"]["points"]
         for t in load(args.file).values()
         if t["end"] and t["end"]["event"] == "finish"
+        and t["start"]["project"] == args.project and t["start"]["actor"] == args.actor
     )
     if not rates:
-        raise EstimateError(f"実績がない（完了記録が 0 件）: {args.file}")
+        raise EstimateError(f"実績がない（プロジェクト {args.project}、実行者 {args.actor} の完了記録が 0 件）: {args.file}")
     median, p85 = percentile(rates, 0.5), percentile(rates, 0.85)
     print(f"{args.points} ポイントの予想: 中央値 {median * args.points:.0f} 分、85 パーセンタイル {p85 * args.points:.0f} 分")
     print(f"1 ポイントあたり: 中央値 {median:.1f} 分、85 パーセンタイル {p85:.1f} 分（完了記録 {len(rates)} 件）")
@@ -139,11 +141,13 @@ def parse_args(argv):
     p.add_argument("--file", type=Path, default=DEFAULT_FILE, help="記録先（既定は ~/.claude/estimates.jsonl）")
     sub = p.add_subparsers(dest="command", required=True)
 
-    s = sub.add_parser("start", help="着手を記録し、ID を出す")
+    estimate = argparse.ArgumentParser(add_help=False)
+    estimate.add_argument("--project", required=True, help="プロジェクト名")
+    estimate.add_argument("--points", required=True, type=int, help="ポイント（1・2・3・5・8・13）")
+    estimate.add_argument("--actor", required=True, help="実行者（self・subagent・human）")
+
+    s = sub.add_parser("start", parents=[estimate], help="着手を記録し、ID を出す")
     s.add_argument("--task", required=True, help="タスク名")
-    s.add_argument("--project", required=True, help="プロジェクト名")
-    s.add_argument("--points", required=True, type=int, help="ポイント（1・2・3・5・8・13）")
-    s.add_argument("--actor", required=True, help="実行者（self・subagent・human）")
     s.set_defaults(run=cmd_start)
 
     for name, run, text in (("finish", cmd_finish, "完了を記録し、実時間（分）を出す"),
@@ -155,8 +159,7 @@ def parse_args(argv):
     s = sub.add_parser("open", help="完了も取り消しもしていないタスクを一覧する")
     s.set_defaults(run=cmd_open)
 
-    s = sub.add_parser("forecast", help="ポイントを実時間の予想へ換算する")
-    s.add_argument("points", type=int)
+    s = sub.add_parser("forecast", parents=[estimate], help="ポイントを実時間の予想へ換算する")
     s.set_defaults(run=cmd_forecast)
     return p.parse_args(argv)
 

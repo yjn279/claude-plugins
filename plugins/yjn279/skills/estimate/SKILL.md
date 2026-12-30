@@ -27,9 +27,9 @@ description: Estimate work in relative points, record actual elapsed time, and c
    ```
    python3 "${CLAUDE_SKILL_DIR}/estimate.py" start --task "<タスク名>" --project "<プロジェクト名>" --points <ポイント> --actor self
    ```
-2. **予想の時間を示す。** ポイントを実績から分へ換算し、ユーザーへ予想として伝える。中央値と 85 パーセンタイルが出る。実績がなくエラー終了したときは、そのエラーをそのまま伝え、作業は続ける。
+2. **予想の時間を示す。** 同じプロジェクト・同じ実行者の実績から、ポイントを分へ換算する。引数の値は手順 1 の着手と同じにする。中央値と 85 パーセンタイルが出るので、完了記録の件数を添えて、ユーザーへ予想として伝える。件数が少ないほど、 85 パーセンタイルは実際より短く出やすい。実績がなくエラー終了したときは、そのエラーをそのまま伝え、作業は続ける。
    ```
-   python3 "${CLAUDE_SKILL_DIR}/estimate.py" forecast <ポイント>
+   python3 "${CLAUDE_SKILL_DIR}/estimate.py" forecast --project "<プロジェクト名>" --points <ポイント> --actor self
    ```
 3. **完了を記録する。** 待ち時間も含めた実時間（分）が出る。
    ```
@@ -57,6 +57,7 @@ description: Estimate work in relative points, record actual elapsed time, and c
 ## Rules
 
 - 見積もりは着手前に確定し、後から付け直さない。
+- 着手と完了は、タスクごとに実際に始めたとき・終えたときに記録する。順番待ちのタスクをまとめて着手にせず、終えたタスクを後でまとめて完了にしない。
 - 1 つの依頼につき記録は 1 件とし、依頼を受けたエージェントが付ける。サブエージェントへ任せた作業は、任せた側が `subagent` として記録し、任された側は重ねて記録しない。
 - どのコマンドもエラー終了したら、 `error:` の内容をそのまま伝える。値を補ってやり直さない。 `forecast` が実績なしで失敗しても、作業は続ける。
 - 検証や試験では `--file` に一時ファイルを指定し、 `~/.claude/estimates.jsonl` を作ったり変えたりしない。
