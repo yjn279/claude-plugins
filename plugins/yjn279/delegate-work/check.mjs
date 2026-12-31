@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // 作業が要る依頼かを Haiku で判断し、要るときは実行を Sonnet のサブエージェントへ任せるよう促す。
 // UserPromptSubmit フックから呼ばれ、Haiku にはいまの発言と直前の返答（あれば）を渡す。
+// 完了通知やサブエージェントの報告のように、ユーザーが書いた地の文が無い発言は、判断せずに終了する。
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { proseOf } from "../reply-verdict.mjs";
 
 const NOTE = "ユーザーの依頼は複雑なので、実行は Sonnet のサブエージェントに任せ、あなたは実行管理に専念してください。";
 const KEEP = 2000;
@@ -74,6 +76,7 @@ try {
   fail(`入力を JSON として読めない: ${e.message}`);
 }
 if (typeof input?.prompt !== "string") fail("入力の prompt が文字列でない");
+if (!proseOf(input.prompt)) process.exit(0);
 
 const reply = lastReply(input.transcript_path);
 const material = `${reply ? `<previous_reply>\n${tail(reply)}\n</previous_reply>\n` : ""}<message>\n${tail(input.prompt)}\n</message>`;

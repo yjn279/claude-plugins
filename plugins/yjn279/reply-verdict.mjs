@@ -7,19 +7,24 @@ const fail = (message) => {
   process.exit(1);
 };
 
-// 発言の本文を返す。ユーザーが書いた地の文が無い行は空文字を返す。
-// 「Orca restarted」「[Orca: 」で始まる行と、本文が「Continue where you left off.」だけの行は、Orca が会話へ自動で差し込む定型文。
-const NOT_PROSE = /^(<task-notification>|<ci-monitor-event>|<local-command-stdout>|\[Request interrupted|<bash-input>|Orca restarted[.,] |\[Orca: )|^Continue where you left off\.$/;
+// 発言の文字列から、ユーザーが書いた地の文を返す。無ければ空文字を返す。
+// 完了通知やサブエージェントの報告のように、ユーザー以外が会話へ差し込む発言には地の文が無い。
+// 「Orca restarted」「[Orca: 」で始まる発言と、本文が「Continue where you left off.」だけの発言は、Orca が会話へ自動で差し込む定型文。
+const NOT_PROSE = /^(<task-notification>|<ci-monitor-event>|<side-sessions-event>|<local-command-stdout>|\[Request interrupted|<bash-input>|Another Claude session sent a message:|Orca restarted[.,] |\[Orca: )|^Continue where you left off\.$/;
+export const proseOf = (text) => {
+  const body = text.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "").trim();
+  if (body.includes("<command-name>")) return body.match(/<command-args>([\s\S]*?)<\/command-args>/)?.[1].trim() ?? "";
+  return NOT_PROSE.test(body) ? "" : body;
+};
+
+// 会話記録の 1 行から、ユーザーが書いた地の文を返す。無い行は空文字を返す。
 export const bodyOf = (row) => {
   if (row.type !== "user" || row.isMeta || row.isCompactSummary) return "";
   const { content } = row.message ?? {};
   const text = Array.isArray(content)
     ? content.filter((b) => b.type === "text").map((b) => b.text).join("\n")
     : content;
-  if (typeof text !== "string") return "";
-  const body = text.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "").trim();
-  if (body.includes("<command-name>")) return body.match(/<command-args>([\s\S]*?)<\/command-args>/)?.[1].trim() ?? "";
-  return NOT_PROSE.test(body) ? "" : body;
+  return typeof text === "string" ? proseOf(text) : "";
 };
 
 // 標準入力から Stop フックの入力を読み、Haiku の判定を返す。
