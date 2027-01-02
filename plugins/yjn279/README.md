@@ -14,7 +14,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 
 フックは `node`（`20.11` 以降）で動き、PATH にあるログイン済みの `claude` を呼び出す。導入すると、次のとおり利用枠を消費する。
 
-- フックは、依頼のたびに `1` 回、応答のたびに最大 `3` 回 Haiku を呼ぶ。
+- フックは、ユーザーの依頼のたびに `1` 回、応答のたびに最大 `3` 回 Haiku を呼ぶ。
 - Skill `manage` は、サブエージェントの報告のたびに Fable を呼ぶ。
 
 一部の機能には、次のものも要る。
@@ -61,7 +61,7 @@ claude plugin install yjn279 --marketplace yjn279/claude-plugins
 
 | フック | 働くとき | 役割 |
 | :-- | :-- | :-- |
-| `delegate-work` | 依頼を受けたとき | 作業が要る依頼かを Haiku が判断し、要るときは実行を Sonnet のサブエージェントへ任せるよう促す |
+| `delegate-work` | ユーザーの依頼を受けたとき | 作業が要る依頼かを Haiku が判断し、要るときは実行を Sonnet のサブエージェントへ任せるよう促す。完了通知やサブエージェントの報告には働かない |
 | `language-drift` | 応答を終えるとき | 応答の言語のずれを見つけて言い直させる |
 | `report-gaps` | 応答を終えるとき | 報告に欠けた前提・結論を見つけて言い直させる |
 | `keep-working` | 応答を終えるとき | 承認待ち・相談・早合点で止まった応答を見つけて作業へ戻す |
